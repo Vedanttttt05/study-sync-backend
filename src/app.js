@@ -18,4 +18,10 @@ app.use(express.urlencoded({ extended: true  , limit: "16kb"}));
 app.use(express.static("public"));
 app.use(cookieParser());
 
+import studyRoutes from "./routes/study.routes.js";
+import userRoutes from "./routes/user.routes.js";
+
+app.use("/api/study", studyRoutes);
+app.use("/api/users", userRoutes);
+
 export {app};
