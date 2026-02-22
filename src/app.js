@@ -24,4 +24,8 @@ import userRoutes from "./routes/user.routes.js";
 app.use("/api/study", studyRoutes);
 app.use("/api/users", userRoutes);
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "OK", time: new Date() });
+});
+
 export {app};
